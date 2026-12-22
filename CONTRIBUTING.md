@@ -63,7 +63,8 @@ del código es [@donJorgito](https://github.com/donJorgito), según `CODEOWNERS`
 ## Automation Bots
 
 Dependabot vigila las versiones de las acciones de GitHub. Sus PR pasan por los
-mismos gates que cualquier otro cambio.
+mismos gates que cualquier otro cambio. Las subidas patch y minor se fusionan
+solas cuando los gates pasan (`blog.RQ015`); las major esperan a revisión.
 
 ## AI-Assisted Development
 

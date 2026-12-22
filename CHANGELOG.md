@@ -9,6 +9,12 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Added
 
+- **Lo que fusiona Dependabot también se publica** (`blog.RQ016`).
+  `pages.yml` corre además cada día a las 04:23 UTC y publica solo si `main`
+  tiene algo que el último despliegue no tiene, o si ese despliegue falló.
+  Sin esto, lo que fusiona el auto-merge de `blog.RQ015` se quedaba sin
+  publicar hasta el siguiente cambio a mano.
+
 - **Las subidas menores de Dependabot se fusionan solas** (`blog.RQ015`).
   Hasta ahora cada PR de Dependabot esperaba a que alguien le diera al botón,
   aunque fuera un cambio de 5.0.0 a 5.0.1 con todo en verde. Ahora, si la

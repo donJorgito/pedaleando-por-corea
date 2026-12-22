@@ -11,10 +11,9 @@ revise una persona.
 El workflow no fusiona nada por su cuenta: solo activa el auto-merge del PR.
 Fusiona GitHub, y solo si la protección de rama da el visto bueno.
 
-Limitación conocida: lo que fusiona el `GITHUB_TOKEN` no dispara otros
-workflows, así que tras un auto-merge no se republica el sitio. No hace falta,
-porque estas subidas solo tocan `.github/` y no el contenido. El siguiente
-push normal a `main` despliega con las acciones ya actualizadas.
+Lo que fusiona el `GITHUB_TOKEN` no dispara otros workflows, así que el
+auto-merge no lanza `pages.yml` por sí mismo. Lo recoge la publicación diaria
+de `blog.RQ016`.
 
 **Parent Requirement:** N/A
 

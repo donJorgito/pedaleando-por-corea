@@ -9,6 +9,13 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Added
 
+- **Las subidas menores de Dependabot se fusionan solas** (`blog.RQ015`).
+  Hasta ahora cada PR de Dependabot esperaba a que alguien le diera al botón,
+  aunque fuera un cambio de 5.0.0 a 5.0.1 con todo en verde. Ahora, si la
+  subida es patch o minor, un workflow activa el auto-merge y GitHub la
+  fusiona en cuanto pasan los 4 gates. Las major se quedan abiertas para
+  revisarlas a mano.
+
 - **Cada día comparte con su propia foto** (`blog.RQ012`). Hasta ahora las 26
   entradas compartían la misma tarjeta, la del kilómetro 0: daba igual que
   mandaras el día 11 o el día 20, la previsualización era idéntica. Ahora cada

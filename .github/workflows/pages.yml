@@ -7,6 +7,10 @@ on:
   push:
     branches: [main]
   workflow_dispatch:
+  # blog.RQ016: red de seguridad diaria. Lo que fusiona el auto-merge de
+  # Dependabot no dispara el push de arriba; esto lo publica igual.
+  schedule:
+    - cron: "23 4 * * *"
 
 permissions:
   contents: read
@@ -18,7 +22,24 @@ concurrency:
   cancel-in-progress: false
 
 jobs:
+  # Decide si hay que publicar. La lógica vive en _tools/, no aquí.
+  check:
+    runs-on: ubuntu-24.04
+    permissions:
+      contents: read
+      deployments: read
+    outputs:
+      publicar: ${{ steps.decide.outputs.publicar }}
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - id: decide
+        run: _tools/hay-que-publicar.sh "$GITHUB_EVENT_NAME" "$GITHUB_SHA" >> "$GITHUB_OUTPUT"
+        env:
+          GH_TOKEN: ${{ github.token }}
+
   build:
+    needs: check
+    if: needs.check.outputs.publicar == 'true'
     runs-on: ubuntu-24.04
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
